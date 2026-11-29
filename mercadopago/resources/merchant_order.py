@@ -93,3 +93,26 @@ class MerchantOrder(MPBase):
 
         return self._post(uri="/merchant_orders", data=merchant_order_object,
                           request_options=request_options)
+
+    def confirm_cashout(self, merchant_order_id, confirmation_object, request_options=None):
+        """Confirms or cancels a QR cashout for a merchant order.
+
+        Args:
+            merchant_order_id: Identifier of the merchant order.
+            confirmation_object: Dict containing ``status`` (``confirmed`` or
+                ``cancelled``).
+            request_options: Per-call configuration overrides.
+
+        Returns:
+            dict: HTTP client's response envelope, unchanged.
+
+        Reference: POST /instore/orders/{merchant_order_id}/confirmation
+        """
+        if not isinstance(confirmation_object, dict):
+            raise ValueError("Param confirmation_object must be a Dictionary")
+
+        return self._post(
+            uri="/instore/orders/" + str(merchant_order_id) + "/confirmation",
+            data=confirmation_object,
+            request_options=request_options,
+        )

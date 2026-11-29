@@ -154,3 +154,28 @@ class HttpClient:
             timeout=timeout,
             maxretries=maxretries,
         )
+
+    def patch(self, url, headers, data=None, params=None, timeout=None, maxretries=None):  # pylint: disable=too-many-arguments
+    # pylint: disable=too-many-positional-arguments
+        """Sends a PATCH request to the MercadoPago API.
+
+        Args:
+            url: Fully-qualified endpoint URL.
+            headers: Request headers including authorisation.
+            data: JSON-encoded request body.
+            params: Query-string parameters.
+            timeout: Connection/read timeout in seconds.
+            maxretries: Retry limit for transient failures.
+
+        Returns:
+            dict: Normalised response with *status* and *response* keys.
+        """
+        return self.request(
+            "PATCH",
+            url=url,
+            headers=headers,
+            data=data,
+            params=params,
+            timeout=timeout,
+            maxretries=maxretries,
+        )

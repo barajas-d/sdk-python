@@ -42,3 +42,18 @@ class Chargeback(MPBase):
         """
         return self._get(uri="/v1/chargebacks/" + str(chargeback_id),
                          request_options=request_options)
+
+    def update(self, chargeback_id, chargeback_object, request_options=None):
+        """Updates a chargeback's documentation.
+
+        Args:
+            chargeback_id: Unique chargeback identifier.
+            chargeback_object: JSON body containing ``files``, a list of
+                documents with ``name``, ``url``, and ``description``.
+            request_options: Per-call configuration overrides.
+
+        Returns:
+            dict: The HTTP transport response envelope.
+        """
+        return self._put(uri="/v1/chargebacks/" + str(chargeback_id),
+                         data=chargeback_object, request_options=request_options)
