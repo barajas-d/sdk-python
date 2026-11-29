@@ -93,3 +93,16 @@ class Payment(MPBase):
 
         return self._put(uri="/v1/payments/" + str(payment_id), data=payment_object,
                          request_options=request_options)
+
+    def cancel_via_cancellations(self, payment_id, request_options=None):
+        """Cancel a pending or authorized payment through the cancellations endpoint.
+
+        Args:
+            payment_id: Identifier of the payment to cancel.
+            request_options: Per-call configuration overrides.
+
+        Returns:
+            dict: The HTTP client's response envelope unchanged.
+        """
+        return self._put(uri="/v1/payments/" + str(payment_id) + "/cancellations",
+                         data={"status": "cancelled"}, request_options=request_options)

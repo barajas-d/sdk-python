@@ -70,6 +70,9 @@ class Order(MPBase):
         }
     """
 
+    # Search query parameters: begin_date and end_date (ISO 8601) are required
+    # by the API. Optional filters include external_reference, type, status,
+    # limit and offset. Forward filters unchanged; the API validates them.
     def search(self, filters=None, request_options=None):
         """Searches orders matching the given filters.
 

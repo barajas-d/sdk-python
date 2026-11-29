@@ -104,3 +104,54 @@ class Customer(MPBase):
         """
         return self._delete(uri="/v1/customers/" + str(customer_id),
                             request_options=request_options)
+
+    def list_addresses(self, customer_id, request_options=None):
+        """Lists addresses associated with a customer.
+
+        Returns the MPBase response envelope with the address list in ``response``.
+        """
+        return self._get(
+            uri=f"/v1/customers/{customer_id}/addresses",
+            request_options=request_options,
+        )
+
+    def create_address(self, customer_id, address_object, request_options=None):
+        """Creates a customer address from an Address dictionary.
+
+        Address fields include zip_code, street_name, street_number, city,
+        state, and country. Returns the MPBase response envelope.
+        """
+        if not isinstance(address_object, dict):
+            raise ValueError("Param address_object must be a Dictionary")
+
+        return self._post(
+            uri=f"/v1/customers/{customer_id}/addresses",
+            data=address_object,
+            request_options=request_options,
+        )
+
+    def get_address(self, customer_id, address_id, request_options=None):
+        """Retrieves an address by its customer and address identifiers."""
+        return self._get(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            request_options=request_options,
+        )
+
+    def update_address(self, customer_id, address_id, address_object,
+                       request_options=None):
+        """Updates a customer address with an Address dictionary."""
+        if not isinstance(address_object, dict):
+            raise ValueError("Param address_object must be a Dictionary")
+
+        return self._put(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            data=address_object,
+            request_options=request_options,
+        )
+
+    def delete_address(self, customer_id, address_id, request_options=None):
+        """Deletes an address belonging to a customer."""
+        return self._delete(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            request_options=request_options,
+        )
