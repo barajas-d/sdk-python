@@ -93,3 +93,20 @@ class MerchantOrder(MPBase):
 
         return self._post(uri="/merchant_orders", data=merchant_order_object,
                           request_options=request_options)
+
+    def confirm_cashout_qr(self, merchant_order_id, status, request_options=None):
+        """Confirms or cancels a QR merchant-order cash withdrawal.
+
+        Args:
+            merchant_order_id: Identifier of the merchant order to confirm.
+            status: Cashout status (``"confirmed"`` or ``"cancelled"``).
+            request_options: Per-call configuration overrides.
+
+        Returns:
+            dict: HTTP status and parsed confirmation response.
+        """
+        return self._post(
+            uri="/instore/orders/" + str(merchant_order_id) + "/confirmation",
+            data={"status": status},
+            request_options=request_options,
+        )

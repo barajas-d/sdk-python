@@ -32,12 +32,16 @@ from mercadopago.resources import (
     PaymentMethods,
     Plan,
     Point,
+    POS,
     PreApproval,
     Preference,
     Refund,
     Subscription,
     User,
 )
+
+# QR integrator support requires PATCH via HttpClient.request, which the
+# existing transport already exposes.
 
 
 class SDK:  # pylint: disable=too-many-public-methods
@@ -47,6 +51,11 @@ class SDK:  # pylint: disable=too-many-public-methods
     fresh resource instance bound to the SDK's credentials and HTTP
     client.  An optional *request_options* argument lets callers override
     configuration on a per-resource basis.
+
+    Use :meth:`pos` for store points of sale: its ``get``, ``update``, and
+    ``delete`` methods address ``/pos/{id}``, with ``update`` accepting a
+    JSON-compatible dictionary.  :meth:`point` instead manages Point device
+    payment intents.  Both factories accept per-resource request options.
 
     Attributes:
         request_options: Default :class:`RequestOptions` applied to all
@@ -124,6 +133,20 @@ class SDK:  # pylint: disable=too-many-public-methods
         return Invoice(request_options is not None and request_options
                        or self.request_options, self.http_client)
 
+    def release_report(self, request_options=None):
+        """Creates a :class:`ReleaseReport` resource for JSON releases reports."""
+        from mercadopago.resources.release_report import ReleaseReport
+
+        return ReleaseReport(request_options is not None and request_options
+                             or self.request_options, self.http_client)
+
+    def settlement_report(self, request_options=None):
+        """Creates a :class:`SettlementReport` resource for JSON settlements reports."""
+        from mercadopago.resources.settlement_report import SettlementReport
+
+        return SettlementReport(request_options is not None and request_options
+                                or self.request_options, self.http_client)
+
     def oauth(self, request_options=None):
         """Creates an :class:`OAuth` resource for the OAuth 2.0 authorization code flow."""
         return OAuth(request_options is not None and request_options
@@ -133,6 +156,40 @@ class SDK:  # pylint: disable=too-many-public-methods
         """Creates a :class:`Point` resource for in-person payments via Point devices."""
         return Point(request_options is not None and request_options
                      or self.request_options, self.http_client)
+
+    def terminal(self, request_options=None):
+        """Creates a :class:`Terminal` resource for Point terminal actions and listings."""
+        from mercadopago.resources.terminal import Terminal
+
+        return Terminal(request_options is not None and request_options
+                        or self.request_options, self.http_client)
+
+    # The terminal factory also exposes setup operations such as
+    # terminal.update_operation_mode({"terminals": [{"id": "DEVICE-1",
+    #                                      "operating_mode": "PDV"}]}).
+
+    def pos(self, request_options=None):
+        """Creates a :class:`POS` resource for points of sale in a store."""
+        return POS(request_options is not None and request_options
+                   or self.request_options, self.http_client)
+
+    def qr_integrator(self, request_options=None):
+        """Creates a :class:`QRIntegrator` resource for QR integrator configuration."""
+        from mercadopago.resources.qr_integrator import QRIntegrator
+
+        return QRIntegrator(request_options is not None and request_options
+                            or self.request_options, self.http_client)
+
+    def store(self, request_options=None):
+        """Creates a :class:`Store` resource to retrieve stores by ID."""
+        from mercadopago.resources.store import Store
+
+        return Store(request_options is not None and request_options
+                     or self.request_options, self.http_client)
+
+    def stores(self, request_options=None):
+        """Creates the canonical store resource for user-scoped store operations."""
+        return self.store(request_options=request_options)
 
     def merchant_order(self, request_options=None):
         """Creates a :class:`MerchantOrder` resource for Checkout Pro orders."""
@@ -153,6 +210,20 @@ class SDK:  # pylint: disable=too-many-public-methods
         """Creates a :class:`PaymentMethods` resource to list available payment methods."""
         return PaymentMethods(request_options is not None and request_options
                               or self.request_options, self.http_client)
+
+    def payout(self, request_options=None):
+        """Creates a :class:`Payout` resource for batches (Argentina and Mexico only)."""
+        from mercadopago.resources.payout import Payout
+
+        return Payout(request_options is not None and request_options
+                      or self.request_options, self.http_client)
+
+    def transaction_intent(self, request_options=None):
+        """Creates a :class:`TransactionIntent` resource for Brazil disbursements."""
+        from mercadopago.resources.transaction_intent import TransactionIntent
+
+        return TransactionIntent(request_options is not None and request_options
+                                 or self.request_options, self.http_client)
 
     def preapproval(self, request_options=None):
         """Creates a :class:`PreApproval` resource for ad-hoc subscriptions."""
@@ -179,6 +250,17 @@ class SDK:  # pylint: disable=too-many-public-methods
         return Chargeback(request_options is not None and request_options
                           or self.request_options, self.http_client)
 
+    def claim(self, request_options=None):
+        """Creates a :class:`Claim` resource for post-purchase claims.
+
+        The resource handles claim details, search, messages, shipping
+        evidence, mediation, and attachment metadata via JSON requests.
+        """
+        from mercadopago.resources.claim import Claim
+
+        return Claim(request_options is not None and request_options
+                     or self.request_options, self.http_client)
+
     def subscription(self, request_options=None):
         """Creates a :class:`Subscription` resource for plan-based recurring billing."""
         return Subscription(request_options is not None and request_options
@@ -188,6 +270,13 @@ class SDK:  # pylint: disable=too-many-public-methods
         """Creates a :class:`Plan` resource for subscription plan templates."""
         return Plan(request_options is not None and request_options
                     or self.request_options, self.http_client)
+
+    def wallet_connect(self, request_options=None):
+        """Creates a :class:`WalletConnect` resource for wallet agreements and discounts."""
+        from mercadopago.resources.wallet_connect import WalletConnect
+
+        return WalletConnect(request_options is not None and request_options
+                             or self.request_options, self.http_client)
 
     @property
     def request_options(self):

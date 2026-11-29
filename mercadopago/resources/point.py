@@ -119,3 +119,33 @@ class Point(MPBase):
                 + "/payment-intents/" + str(payment_intent_id),
             request_options=request_options,
         )
+
+    def create_refund_intent(self, device_id, payment_id, amount=None, request_options=None):
+        """Starts a refund for a payment on a Point device.
+
+        Omit *amount* for a full refund; zero is sent explicitly.
+        Returns the transport response dictionary.
+        """
+        data = {"payment_id": payment_id}
+        if amount is not None:
+            data["amount"] = amount
+        return self._post(
+            uri="/point/integration-api/devices/" + str(device_id) + "/refund",
+            data=data,
+            request_options=request_options,
+        )
+
+    def cancel_refund_intent(self, device_id, refund_intent_id, request_options=None):
+        """Cancels a refund intent on a Point device; returns the transport dictionary."""
+        return self._delete(
+            uri="/point/integration-api/devices/" + str(device_id)
+                + "/refund/" + str(refund_intent_id),
+            request_options=request_options,
+        )
+
+    def get_refund_intent(self, refund_intent_id, request_options=None):
+        """Gets a refund intent's status; returns the transport dictionary."""
+        return self._get(
+            uri="/point/integration-api/refund/" + str(refund_intent_id),
+            request_options=request_options,
+        )

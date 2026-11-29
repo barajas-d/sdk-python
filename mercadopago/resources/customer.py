@@ -104,3 +104,44 @@ class Customer(MPBase):
         """
         return self._delete(uri="/v1/customers/" + str(customer_id),
                             request_options=request_options)
+
+    def list_addresses(self, customer_id, request_options=None):
+        """Lists addresses associated with a customer."""
+        return self._get(
+            uri=f"/v1/customers/{customer_id}/addresses",
+            request_options=request_options,
+        )
+
+    def create_address(self, customer_id, address_object, request_options=None):
+        """Creates a customer address from an unmodified JSON-compatible dict."""
+        if not isinstance(address_object, dict):
+            raise ValueError("Param address_object must be a Dictionary")
+        return self._post(
+            uri=f"/v1/customers/{customer_id}/addresses",
+            data=address_object,
+            request_options=request_options,
+        )
+
+    def get_address(self, customer_id, address_id, request_options=None):
+        """Retrieves an address belonging to a customer."""
+        return self._get(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            request_options=request_options,
+        )
+
+    def update_address(self, customer_id, address_id, address_object, request_options=None):
+        """Updates a customer address using the supplied dict unchanged."""
+        if not isinstance(address_object, dict):
+            raise ValueError("Param address_object must be a Dictionary")
+        return self._put(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            data=address_object,
+            request_options=request_options,
+        )
+
+    def delete_address(self, customer_id, address_id, request_options=None):
+        """Deletes an address belonging to a customer."""
+        return self._delete(
+            uri=f"/v1/customers/{customer_id}/addresses/{address_id}",
+            request_options=request_options,
+        )

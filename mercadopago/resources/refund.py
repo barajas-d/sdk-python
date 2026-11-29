@@ -34,6 +34,20 @@ class Refund(MPBase):
         return self._get(uri="/v1/payments/" + str(payment_id) + "/refunds",
                          request_options=request_options)
 
+    def get(self, payment_id, refund_id, request_options=None):
+        """Retrieves a specific refund for a payment.
+
+        Args:
+            payment_id: Identifier of the parent payment.
+            refund_id: Identifier of the refund.
+            request_options: Per-call configuration overrides.
+
+        Returns:
+            dict: Raw response with ``status`` and ``response`` keys.
+        """
+        return self._get(uri="/v1/payments/" + str(payment_id) + "/refunds/" + str(refund_id),
+                         request_options=request_options)
+
     def create(self, payment_id, refund_object=None, request_options=None):
         """Creates a refund for a payment.
 
